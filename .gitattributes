@@ -1,0 +1,14 @@
+# GitHub Linguist: classify this Next.js project correctly
+*.js linguist-language=JavaScript
+*.mjs linguist-language=JavaScript
+*.jsx linguist-language=JavaScript
+*.css linguist-language=CSS
+*.sql linguist-language=SQL
+*.html linguist-language=HTML
+*.json linguist-language=JSON
+*.toml linguist-language=TOML
+*.yaml linguist-language=YAML
+*.yml linguist-language=YAML
+*.md linguist-documentation
+package-lock.json linguist-generated=true
+*.py linguist-vendored=true linguist-generated=true
