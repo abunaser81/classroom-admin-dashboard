@@ -25,8 +25,6 @@ export default function HomePage() {
           <a href="#modules">Modules</a>
           <a href="#how">How it works</a>
           <Link href="/login">Log in</Link>
-          <Link href="/signup">Sign up</Link>
-          <Link href="/dashboard" className="home-nav-cta">Open dashboard</Link>
         </nav>
       </header>
 
