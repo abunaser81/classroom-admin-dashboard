@@ -1,0 +1,25 @@
+name: Add authentication gate
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Generate authentication files
+        run: python3 update_auth.py
+      - name: Install and build
+        run: npm install && npm run build
+      - name: Commit authentication gate
+        run: |
+          rm update_auth.py .github/workflows/add-auth.yml
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Add signup/login gate with hashed MySQL users"
+          git push
