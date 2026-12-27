@@ -10,3 +10,5 @@ INSERT IGNORE INTO teachers (name,subject,email) VALUES ('Sarah Islam','Mathemat
 INSERT INTO classes (name,teacher,room) VALUES ('Grade 8-A','Sarah Islam','Room 201');
 INSERT INTO attendance (student_name,date,status) VALUES ('Ayesha Rahman',CURDATE(),'Present');
 INSERT INTO assignments (title,class_name,due_date,status) VALUES ('Algebra worksheet','Grade 8-A',DATE_ADD(CURDATE(),INTERVAL 3 DAY),'Open');
+
+CREATE TABLE IF NOT EXISTS users (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(120) NOT NULL, email VARCHAR(160) NOT NULL UNIQUE, password_hash VARCHAR(255) NOT NULL, role VARCHAR(30) NOT NULL DEFAULT 'admin', created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);

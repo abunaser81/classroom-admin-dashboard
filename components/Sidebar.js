@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import LogoutButton from './LogoutButton';
 
 const items = [
   ['overview','Overview','▦'],['students','Students','🎓'],['teachers','Teachers','👩‍🏫'],
@@ -18,6 +19,7 @@ export default function Sidebar({ section, setSection, source }) {
           <button key={key} className={section === key ? 'nav active' : 'nav'} onClick={() => setSection(key)}>{icon} {label}</button>
         ))}
       </nav>
+      <LogoutButton />
       <div className="db-status">
         <span className="dot" />{source === 'mysql' ? 'MySQL connected' : 'Demo data mode'}
         <small>{source === 'mysql' ? 'Live database records' : 'Set DATABASE_URL for MySQL'}</small>

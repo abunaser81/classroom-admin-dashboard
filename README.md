@@ -33,3 +33,6 @@ Create a MySQL database, run `database/schema.sql`, then set either `DATABASE_UR
 5. Add `DATABASE_URL` for your hosted MySQL database and `MYSQL_SSL=true` if required.
 
 Render does not provide managed MySQL, so use an external hosted MySQL database and connect it with `DATABASE_URL`. The free Render web service may sleep when inactive.
+
+## Authentication
+The dashboard at `/dashboard` is protected by sign-up/login. Accounts are stored in the MySQL `users` table with scrypt-hashed passwords (never plain text). Sessions use a signed, HttpOnly cookie. Set `AUTH_SECRET` in production for a dedicated session secret.
